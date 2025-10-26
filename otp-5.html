@@ -233,22 +233,274 @@ html, body {
 			-webkit-overflow-scrolling: touch;
 		}
 		
-		/* Prevent iOS Elastic Bounce */
+		/* ENHANCED iOS & MOBILE OPTIMIZATION */
 		
-		/* Reduce Excessive Whitespace */
-		.elementor-element.elementor-element-54925cc1,
-		.elementor-element.elementor-element-54925cc1 {
-			display: none !important; /* Hide empty spacer column */
+		/* Fix mobile scrolling and touch */
+		html {
+			overflow-y: auto !important;
+			-webkit-overflow-scrolling: touch !important;
+			height: 100% !important;
 		}
 		
-		.e-con-inner, .e-con {
+		body {
+			overflow-y: auto !important;
+			-webkit-text-size-adjust: 100% !important;
+			-webkit-font-smoothing: antialiased !important;
+			-moz-osx-font-smoothing: grayscale !important;
+		}
+		
+		/* Enhanced touch targets for mobile */
+		button, a, input[type="submit"], .wpcf7-submit {
+			min-height: 44px !important;
+			min-width: 44px !important;
+			cursor: pointer !important;
+			-webkit-appearance: none !important;
+			-webkit-tap-highlight-color: rgba(42, 180, 146, 0.3) !important;
+		}
+		
+		/* iOS button styling fix */
+		button, input[type="submit"], .wpcf7-submit {
+			border-radius: 4px !important;
+			-webkit-border-radius: 4px !important;
+		}
+		
+		/* Prevent iOS from changing font size in landscape */
+		@media screen and (orientation: landscape) {
+			html, body {
+				-webkit-text-size-adjust: 100% !important;
+				text-size-adjust: 100% !important;
+			}
+		}
+		
+		/* Mobile viewport adjustments */
+		@media only screen and (max-width: 768px) {
+			body {
+				padding-top: 0 !important;
+				font-size: 16px !important;
+			}
+			
+			/* AGGRESSIVE MOBILE WHITESPACE REMOVAL */
+			*, *::before, *::after {
+				padding-top: 0 !important;
+				padding-bottom: 0 !important;
+				margin-top: 0 !important;
+				margin-bottom: 0 !important;
+			}
+			
+			
+			/* Kill header spacing */
+			.elementor-location-header,
+			header,
+			.site-header,
+			#masthead {
+				padding: 0 !important;
+				margin: 0 !important;
+				height: auto !important;
+				min-height: 0 !important;
+			}
+			
+			/* Target the specific header element */
+			.elementor-61 {
+				padding: 0 !important;
+				margin: 0 !important;
+			}
+			.elementor-widget-container {
+				padding: 2px !important;
+			}
+			
+			.elementor-section,
+			.elementor-container,
+			.e-con,
+			.e-con-inner,
+			.elementor-column,
+			.elementor-widget-wrap,
+			.elementor-element,
+			.elementor-widget,
+			.elementor-inner-section,
+			.elementor-top-section {
+				padding: 0 !important;
+				margin: 0 !important;
+				min-height: 0 !important;
+				gap: 0 !important;
+			}
+			
+			/* Force remove row gaps */
+			.elementor-section > .elementor-container {
+				gap: 0 !important;
+				row-gap: 0 !important;
+				column-gap: 0 !important;
+			}
+			
+			.elementor-column-gap-default > .elementor-column > .elementor-element-populated,
+			.elementor-column-gap-narrow > .elementor-column > .elementor-element-populated,
+			.elementor-column-gap-extended > .elementor-column > .elementor-element-populated,
+			.elementor-column-gap-wide > .elementor-column > .elementor-element-populated,
+			.elementor-column-gap-wider > .elementor-column > .elementor-element-populated {
+				padding: 0 !important;
+			}
+			
+			/* Remove ALL spacing elements on mobile */
+			.elementor-widget-spacer,
+			.elementor-spacer,
+			[class*="spacer"],
+			.elementor-divider,
+			.spacer {
+				display: none !important;
+				height: 0 !important;
+				margin: 0 !important;
+				padding: 0 !important;
+			}
+			
+			/* Compact sections on mobile */
+			section {
+				padding: 0 !important;
+				margin: 0 !important;
+			}
+			
+			/* Target Elementor populated areas */
+			.elementor-element-populated {
+				padding: 0 !important;
+				margin: 0 !important;
+			}
+			
+			/* Make form fields easier to tap but without extra spacing */
+			input, select, textarea {
+				min-height: 44px !important;
+				padding: 12px !important;
+				margin: 0 !important;
+			}
+			
+			/* Kill any row/column gaps Elementor might add */
+			[data-elementor-type] .elementor-section-wrap {
+			
+			/* Force top page content to start at top */
+			#content, .site-content, main {
+				padding-top: 0 !important;
+				margin-top: 0 !important;
+			}
+				gap: 0 !important;
+			}
+		}
+		
+		/* iOS Safari specific fixes */
+		@supports (-webkit-touch-callout: none) {
+			/* Fixed positioning for iOS */
+			.elementor-sticky {
+				position: sticky !important;
+				-webkit-backface-visibility: hidden !important;
+			}
+			
+			/* Smooth font rendering on iOS */
+			* {
+				-webkit-font-smoothing: antialiased !important;
+			}
+		}
+		
+		/* Fix viewport height on iOS */
+		.elementor-section {
+			min-height: auto !important;
+		}
+		
+		/* Prevent bounce scrolling on form elements */
+		.wpcf7-form, form {
+			overscroll-behavior: contain !important;
+			-webkit-overflow-scrolling: auto !important;
+		}
+		
+		/* NUCLEAR OPTION - REMOVE ALL WHITESPACE */
+		
+		/* Kill ALL padding and margins on EVERYTHING */
+		* {
+			padding-top: 0 !important;
+			padding-bottom: 0 !important;
+			margin-top: 0 !important;
+			margin-bottom: 0 !important;
+		}
+		
+		/* Keep only minimal horizontal padding for readability */
+		.elementor-section,
+		.elementor-container,
+		.e-con,
+		.e-con-inner,
+		.elementor-column,
+		.elementor-widget-wrap,
+		.elementor-column-wrap,
+		.elementor-widget-container {
+			padding-left: 10px !important;
+			padding-right: 10px !important;
+			min-height: 0 !important;
+			height: auto !important;
+		}
+		
+		/* Remove ALL spacers */
+		.elementor-widget-spacer,
+		.elementor-spacer,
+		[class*="spacer"] {
+			display: none !important;
+		}
+		
+		/* Compact the header */
+		header, .site-header, #masthead {
+			padding: 5px 10px !important;
+			margin: 0 !important;
+		}
+		
+		/* Compact the footer */
+		footer, .site-footer {
+			padding: 10px !important;
+			margin: 0 !important;
+		}
+		
+		/* Main content area */
+		main, .site-main, #content {
+			padding: 0 !important;
+			margin: 0 !important;
+		}
+		
+		/* Form elements need some breathing room */
+		input, button, select, textarea {
+			margin: 3px 0 !important;
+			padding: 8px !important;
+		}
+		
+		/* Text elements need minimal spacing */
+		p, h1, h2, h3, h4, h5, h6 {
+			margin: 5px 0 !important;
+			padding: 0 !important;
+		}
+		
+		/* Lists */
+		ul, ol {
+			margin: 3px 0 !important;
+			padding-left: 20px !important;
+		}
+		
+		li {
+			margin: 2px 0 !important;
+		}
+		
+		/* Compact sections */
+		section {
 			padding-top: 10px !important;
 			padding-bottom: 10px !important;
 		}
 		
-		.elementor-element-72136222 .e-con-inner {
-			padding-top: 30px !important;
-			padding-bottom: 30px !important;
+		/* Remove spacer elements */
+		.elementor-widget-spacer,
+		.elementor-spacer {
+			display: none !important;
+		}
+		
+		/* Compact widgets */
+		.elementor-widget {
+			margin-bottom: 5px !important;
+		}
+		
+		/* Specific problematic elements */
+		.elementor-element-54925cc1,
+		.elementor-element-72136222 {
+			padding: 0 !important;
+			margin: 0 !important;
 		}
 		
 		.site-main {
@@ -272,6 +524,34 @@ html, body {
 				}
 				lastTouchEnd = now;
 			}, false);
+			
+			// Force remove all top spacing on mobile
+			if (window.innerWidth <= 768) {
+				document.body.style.paddingTop = '0';
+				document.body.style.marginTop = '0';
+				const header = document.querySelector('.elementor-location-header');
+				if (header) {
+					header.style.paddingTop = '0';
+					header.style.marginTop = '0';
+					header.style.paddingBottom = '0';
+					header.style.marginBottom = '0';
+				}
+				const sections = document.querySelectorAll('.elementor-section, .elementor-top-section');
+				sections.forEach(section => {
+					section.style.paddingTop = '0';
+					section.style.marginTop = '0';
+					section.style.paddingBottom = '0';
+					section.style.marginBottom = '0';
+				});
+				const containers = document.querySelectorAll('.elementor-container, .e-con, .e-con-inner');
+				containers.forEach(container => {
+					container.style.paddingTop = '0';
+					container.style.marginTop = '0';
+					container.style.paddingBottom = '0';
+					container.style.marginBottom = '0';
+					container.style.gap = '0';
+				});
+			}
 			
 			// Fix iOS input focus
 			const inputs = document.querySelectorAll('input, textarea, select');
