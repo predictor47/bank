@@ -1,0 +1,5 @@
+<svg width="60" height="40" xmlns="http://www.w3.org/2000/svg">
+  <rect width="60" height="40" fill="#FF4500" rx="3"/>
+  <text x="30" y="20" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="8" font-weight="bold">SIB</text>
+  <text x="30" y="30" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="8" font-weight="bold">DIGITAL</text>
+</svg>

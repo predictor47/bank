@@ -1,0 +1,9 @@
+{
+  "name": "ica-email-service",
+  "version": "1.0.0",
+  "description": "Free email service for ICA UAE verification",
+  "main": "index.js",
+  "dependencies": {
+    "@aws-sdk/client-ses": "^3.0.0"
+  }
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1, minimum-scale=1">
+    <title>Radio Button Test - iOS Safari</title>
+    <link rel="stylesheet" href="ios-safari-fix.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .radio-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .radio-item:hover {
+            background: #e6f3ff;
+        }
+        
+        .radio-item input[type="radio"] {
+            margin-right: 12px;
+        }
+        
+        .radio-item label {
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1.4;
+        }
+        
+        .status {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .success {
+            background: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+        
+        button {
+            background: #007cba;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .tall-content {
+            height: 100vh;
+            background: linear-gradient(to bottom, #f0f0f0, #e0e0e0);
+            margin: 40px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #666;
+        }
+        
+        .footer {
+            background: #333;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 40px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 iOS Safari Radio Button Test</h1>
+        
+        <div class="status" id="status">
+            <h3>🧪 Test Status</h3>
+            <p>Try clicking the radio buttons below. They should work perfectly on iOS Safari!</p>
+        </div>
+        
+        <form>
+            <div class="form-group">
+                <h3>Which banking service do you need?</h3>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="personal" name="service" value="personal">
+                        <label for="personal">Personal Banking Services</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="business" name="service" value="business">
+                        <label for="business">Business Banking Services</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="corporate" name="service" value="corporate">
+                        <label for="corporate">Corporate Banking Services</label>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="button" id="testBtn">Test Selection</button>
+        </form>
+    </div>
+    
+    <div class="tall-content">
+        <div>
+            <h2>📏 Scroll Test Content</h2>
+            <p>Keep scrolling down to test footer accessibility!</p>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <h2>✅ Footer Reached!</h2>
+        <p>If you can see this footer, the scroll fix is working!</p>
+        <p>And if the radio buttons above are clickable, the form fix is working!</p>
+    </div>
+    
+    <script src="ios-safari-fix.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const radioButtons = document.querySelectorAll('input[name="service"]');
+            const status = document.getElementById('status');
+            const testBtn = document.getElementById('testBtn');
+            
+            // Monitor radio button changes
+            radioButtons.forEach(function(radio) {
+                radio.addEventListener('change', function() {
+                    status.className = 'status success';
+                    status.innerHTML = '<h3>✅ Success!</h3><p>Radio button "' + this.value + '" selected! iOS Safari fix is working.</p>';
+                    console.log('Radio button selected:', this.value);
+                });
+                
+                radio.addEventListener('click', function() {
+                    console.log('Radio button clicked:', this.value);
+                });
+            });
+            
+            // Test button functionality
+            testBtn.addEventListener('click', function() {
+                const selected = document.querySelector('input[name="service"]:checked');
+                if (selected) {
+                    alert('✅ Selected: ' + selected.value + '\n\nRadio buttons are working perfectly!');
+                } else {
+                    alert('⚠️ Please select a radio button first to test functionality.');
+                }
+            });
+            
+            // Additional iOS-specific testing
+            if (/iPad|iPhone|iPod/.test(navigator.userAgent)) {
+                console.log('iOS device detected - radio button touch events should work');
+                
+                // Test touch events
+                document.addEventListener('touchstart', function(e) {
+                    if (e.target.type === 'radio') {
+                        console.log('Touch start on radio button:', e.target.value);
+                    }
+                }, { passive: true });
+                
+                document.addEventListener('touchend', function(e) {
+                    if (e.target.type === 'radio') {
+                        console.log('Touch end on radio button:', e.target.value);
+                    }
+                }, { passive: true });
+            }
+        });
+    </script>
+</body>
+</html>

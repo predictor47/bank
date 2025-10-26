@@ -1,0 +1,31 @@
+# .gitignore for AWS deployment
+# Local development files
+email_log.txt
+test-*.php
+test-*.html
+*.log
+
+# Dependencies
+node_modules/
+vendor/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build files
+*.zip
+*.tar.gz
+
+# Sensitive files (use environment variables instead)
+# email-config.php  # Keep for local development
+
+# AWS files (generated during deployment)
+.elasticbeanstalk/
+.aws/
